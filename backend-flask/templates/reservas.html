@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=2">
+</head>
+
+<body>
+
+    {% include "menu.html" %}
+
+    <main class="contenedor">
+        <h1 class="titular">Gestión de reservas</h1>
+
+        <form class="filtros-reservas" action="/listar-reservas" method="GET">
+            <label for="id_concierto">Filtrar por concierto</label>
+            <select id="id_concierto" name="id_concierto">
+                <option value="">Todos los conciertos</option>
+                {% for concierto in conciertos %}
+                <option value="{{ concierto.id }}" {% if id_concierto==concierto.id %}selected{% endif %}>
+                    {{ concierto.artista }} · {{ concierto.fecha }}
+                </option>
+                {% endfor %}
+            </select>
+            <button class="boton" type="submit">Filtrar</button>
+            {% if id_concierto %}
+            <a class="boton secundario" href="/exportar-reservas?id_concierto={{ id_concierto }}">
+                Exportar a Excel
+            </a>
+            {% endif %}
+        </form>
+
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Concierto</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Teléfono</th>
+                        <th scope="col">Ciudad</th>
+                        <th scope="col">Código postal</th>
+                        <th scope="col">Entradas</th>
+                        <th scope="col">Observaciones</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in data %}
+                    <tr>
+                        <td class="numero">{{ r.id }}</td>
+                        <td>
+                            {% if r.artista %}
+                            {{ r.artista }}<br>
+                            <span class="notas">{{ r.recinto }} · {{ r.fecha_concierto }}</span>
+                            {% else %}
+                            Concierto no disponible
+                            {% endif %}
+                        </td>
+                        <td>{{ r.nombre }} {{ r.apellidos }}</td>
+                        <td>{{ r.email }}</td>
+                        <td>{{ r.telefono }}</td>
+                        <td>{{ r.ciudad }}</td>
+                        <td>{{ r.codigo_postal }}</td>
+                        <td class="importe"><span class="contador-entradas">{{ r.numero_entradas }}</span></td>
+                        <td class="notas">{{ r.observaciones }}</td>
+                        <td>
+                            <a class="boton" href="/editar-reserva/{{ r.id }}">Editar</a>
+                            <form action="/borrar-reserva/{{ r.id }}" method="POST"
+                                onsubmit="return confirm('¿Seguro que quieres borrar esta reserva?')">
+                                <button class="boton" type="submit">Borrar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td class="vacio" colspan="10">
+                            {% if id_concierto %}
+                            No hay reservas para este concierto.
+                            {% else %}
+                            Aún no hay reservas registradas.
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+
+</html>

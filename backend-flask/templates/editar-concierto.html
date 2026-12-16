@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar concierto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=2">
+</head>
+
+<body>
+
+    {% include "menu.html" %}
+
+    <main class="contenedor">
+        <h1 class="titular">Editar concierto</h1>
+
+        {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form class="formulario" action="/actualizar-concierto-id/{{ concierto.id }}" method="POST"
+            enctype="multipart/form-data">
+
+            <div class="campo">
+                <label for="portada">Cambiar portada:</label>
+                <input type="file" id="portada" name="portada">
+            </div>
+
+            <div class="campo">
+                <label for="artista">Artista</label>
+                <input type="text" id="artista" name="artista" value="{{ concierto.artista }}" required>
+            </div>
+
+            <div class="campo">
+                <label for="subgenero">Subgénero</label>
+                <input type="text" id="subgenero" name="subgenero" value="{{ concierto.subgenero }}" required>
+            </div>
+
+            <div class="campo">
+                <label for="recinto">Recinto</label>
+                <input type="text" id="recinto" name="recinto" value="{{ concierto.recinto }}" required>
+            </div>
+
+            <div class="campo">
+                <label for="ciudad">Ciudad</label>
+                <input type="text" id="ciudad" name="ciudad" value="{{ concierto.ciudad }}" required>
+            </div>
+
+            <div class="campo">
+                <label for="fecha">Fecha</label>
+                <input type="datetime-local" id="fecha" name="fecha" value="{{ concierto.fecha.replace(' ', 'T') }}"
+                    required>
+            </div>
+
+            <div class="campo">
+                <label for="tipo_evento">Tipo de evento</label>
+                <input type="text" id="tipo_evento" name="tipo_evento" value="{{ concierto.tipo_evento }}" required>
+            </div>
+
+            <div class="campo">
+                <label for="precio_entrada">Precio de entrada</label>
+                <input type="number" id="precio_entrada" name="precio_entrada" step="0.01" min="0"
+                    value="{{ concierto.precio_entrada if concierto.precio_entrada is not none else '' }}">
+            </div>
+
+            <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                    <option value="Programado" {% if concierto.estado=="Programado" %}selected{% endif %}>Programado
+                    </option>
+                    <option value="Agotado" {% if concierto.estado=="Agotado" %}selected{% endif %}>Agotado</option>
+                    <option value="Cancelado" {% if concierto.estado=="Cancelado" %}selected{% endif %}>Cancelado
+                    </option>
+                </select>
+            </div>
+
+            <div class="campo ancho">
+                <label for="notas">Notas</label>
+                <textarea id="notas" name="notas" rows="3">{{ concierto.notas }}</textarea>
+            </div>
+
+            <button class="boton" type="submit">Guardar cambios</button>
+        </form>
+    </main>
+
+</body>
+
+</html>

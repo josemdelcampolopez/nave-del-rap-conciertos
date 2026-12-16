@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conciertos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=2">
+</head>
+
+<body>
+
+    {% include "menu.html" %}
+
+    <main class="contenedor">
+        <h1 class="titular">Gestión de conciertos</h1>
+
+        <a class="boton" href="/registrar-concierto">Registrar nuevo concierto</a>
+
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Imagen</th>
+                        <th scope="col">Artista</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Género</th>
+                        <th scope="col">Lugar</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col" class="importe">Precio</th>
+                        <th scope="col">Notas</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in data %}
+                    <tr>
+                        <td class="numero">{{ "%02d"|format(loop.index) }}</td>
+                        <td>
+                            <img class="miniatura" src="static/img/{{c.id}}.jpg" alt="{{ c.artista }}"
+                                onerror="this.onerror=null; this.src='{{ url_for('static', filename='img/concierto-default.svg') }}'">
+                        </td>
+                        <td>{{ c.artista }}</td>
+                        <td>{{ c.estado }}</td>
+                        <td>{{ c.subgenero }} · {{ c.tipo_evento }}</td>
+                        <td>{{ c.recinto }} · {{ c.ciudad }}</td>
+                        <td>{{ c.fecha }}</td>
+                        <td class="importe">{% if c.precio_entrada is not none %}{{ "%.2f"|format(c.precio_entrada) }}
+                            €{% else %}Sin precio{% endif %}</td>
+                        <td class="notas">{{ c.notas }}</td>
+                        <td>
+                            <a class="boton" href="/editar-concierto/{{ c.id }}">Editar</a>
+                            <form action="/borrar-concierto/{{ c.id }}" method="POST"
+                                onsubmit="return confirm('¿Seguro que quieres borrar este concierto?')">
+                                <button class="boton" type="submit">Borrar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td class="vacio" colspan="10">Aún no hay conciertos registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+
+</html>

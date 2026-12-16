@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de conciertos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=2">
+</head>
+<body>
+
+    {% include "menu.html" %}
+
+    <main class="contenedor">
+        <h1 class="titular">Panel de administración</h1>
+        <p class="subtitulo">Gestiona los conciertos y los usuarios registrados.</p>
+        <div class="acciones">
+            <a class="boton" href="/listar-conciertos">Conciertos</a>
+            <a class="boton secundario" href="/listar-usuarios">Usuarios</a>
+            <a class="boton secundario" href="/listar-reservas">Reservas</a>
+        </div>
+    </main>
+
+</body>
+</html>

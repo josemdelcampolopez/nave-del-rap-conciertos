@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar reserva</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=2">
+</head>
+
+<body>
+
+    {% include "menu.html" %}
+
+    <main class="contenedor">
+        <h1 class="titular">Editar reserva</h1>
+
+        {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form class="formulario" action="/actualizar-reserva-id/{{ reserva.id }}" method="POST">
+            <div class="campo ancho">
+                <label for="id_concierto">Concierto</label>
+                <select id="id_concierto" name="id_concierto" required>
+                    <option value="">Selecciona un concierto</option>
+                    {% for concierto in conciertos %}
+                    <option value="{{ concierto.id }}" {% if concierto.id|string==reserva.id_concierto|string
+                        %}selected{% endif %}>
+                        {{ concierto.artista }} · {{ concierto.recinto }} · {{ concierto.fecha }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" value="{{ reserva.nombre }}" required minlength="2"
+                    maxlength="50">
+            </div>
+
+            <div class="campo">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" id="apellidos" name="apellidos" value="{{ reserva.apellidos }}" required
+                    minlength="2" maxlength="80">
+            </div>
+
+            <div class="campo">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ reserva.email }}" required>
+            </div>
+
+            <div class="campo">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" value="{{ reserva.telefono }}" required
+                    pattern="[0-9]{9}">
+            </div>
+
+            <div class="campo">
+                <label for="ciudad">Ciudad</label>
+                <input type="text" id="ciudad" name="ciudad" value="{{ reserva.ciudad }}" required minlength="2"
+                    maxlength="50">
+            </div>
+
+            <div class="campo">
+                <label for="codigo_postal">Código postal</label>
+                <input type="text" id="codigo_postal" name="codigo_postal" value="{{ reserva.codigo_postal }}" required
+                    pattern="[0-9]{5}">
+            </div>
+
+            <div class="campo">
+                <label for="numero_entradas">Número de entradas</label>
+                <input type="number" id="numero_entradas" name="numero_entradas" value="{{ reserva.numero_entradas }}"
+                    required min="1" max="10" step="1">
+            </div>
+
+            <div class="campo ancho">
+                <label for="observaciones">Observaciones</label>
+                <textarea id="observaciones" name="observaciones" rows="3"
+                    maxlength="500">{{ reserva.observaciones }}</textarea>
+            </div>
+
+            <button class="boton" type="submit">Guardar cambios</button>
+            <a class="boton secundario" href="/listar-reservas">Cancelar</a>
+        </form>
+    </main>
+
+</body>
+
+</html>

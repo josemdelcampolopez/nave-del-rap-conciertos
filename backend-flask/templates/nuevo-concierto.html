@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo concierto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=2">
+</head>
+
+<body>
+
+    {% include "menu.html" %}
+
+    <main class="contenedor">
+        <h1 class="titular">Nuevo concierto</h1>
+
+        {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form class="formulario" action="/guardar-nuevo-concierto" method="POST" enctype="multipart/form-data">
+
+            <div class="campo">
+                <label for="portada">Portada:</label>
+                <input type="file" id="portada" name="portada">
+            </div>
+
+            <div class="campo">
+                <label for="artista">Artista</label>
+                <input type="text" id="artista" name="artista" required>
+            </div>
+
+            <div class="campo">
+                <label for="subgenero">Subgénero</label>
+                <input type="text" id="subgenero" name="subgenero" value="Rap" required>
+            </div>
+
+            <div class="campo">
+                <label for="recinto">Recinto</label>
+                <input type="text" id="recinto" name="recinto" required>
+            </div>
+
+            <div class="campo">
+                <label for="ciudad">Ciudad</label>
+                <input type="text" id="ciudad" name="ciudad" required>
+            </div>
+
+            <div class="campo">
+                <label for="fecha">Fecha</label>
+                <input type="datetime-local" id="fecha" name="fecha" required>
+            </div>
+
+            <div class="campo">
+                <label for="tipo_evento">Tipo de evento</label>
+                <input type="text" id="tipo_evento" name="tipo_evento" value="Concierto" required>
+            </div>
+
+            <div class="campo">
+                <label for="precio_entrada">Precio de entrada</label>
+                <input type="number" id="precio_entrada" name="precio_entrada" step="0.01" min="0">
+            </div>
+
+            <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                    <option value="Programado">Programado</option>
+                    <option value="Agotado">Agotado</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+
+            <div class="campo ancho">
+                <label for="notas">Notas</label>
+                <textarea id="notas" name="notas" rows="3"></textarea>
+            </div>
+
+            <button class="boton" type="submit">Guardar concierto</button>
+        </form>
+    </main>
+
+</body>
+
+</html>
