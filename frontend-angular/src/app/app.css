@@ -1,0 +1,64 @@
+/* Cabecera tipo cartel */
+.cabecera {
+    border-bottom: var(--borde);
+}
+
+.cabecera .contenedor {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--espacio);
+}
+
+.acceso-admin {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    width: 3rem;
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--blanco);
+    background: var(--rojo);
+    border: var(--borde);
+    box-shadow: var(--sombra);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.acceso-admin:hover,
+.acceso-admin:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--sombra-alta);
+}
+
+.acceso-admin svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.titulo {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    font-size: clamp(1.5rem, 8.5vw, 7rem);
+    line-height: 0.9;
+    white-space: nowrap;
+
+    span {
+        display: inline-block;
+        padding: 0.06em 0.12em;
+        color: var(--blanco);
+        background: var(--rojo);
+        transform: rotate(-2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .acceso-admin {
+        transition: none;
+    }
+}

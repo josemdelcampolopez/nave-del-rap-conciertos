@@ -1,0 +1,114 @@
+<main class="contenedor">
+
+    <div class="listado" (mouseleave)="resalte.set(null)" (focusout)="resalte.set(null)">
+
+        <!-- Bloque rojo que se desliza hasta la fila activa -->
+        @if (resalte(); as r) {
+        <div class="resalte" aria-hidden="true" [style.transform]="'translateY(' + r.top + 'px)'"
+            [style.height.px]="r.alto"></div>
+        }
+
+        @if (proximos().length) {
+        <h2 class="seccion">Próximos</h2>
+        <ul class="filas">
+            @for (c of proximos(); track c.id) {
+            <li [style.--i]="$index">
+                <ng-container [ngTemplateOutlet]="filaConcierto" [ngTemplateOutletContext]="{ $implicit: c }" />
+            </li>
+            }
+        </ul>
+        }
+
+        @if (pasados().length) {
+        <h2 class="seccion">Ya han sonado</h2>
+        <ul class="filas pasadas">
+            @for (c of pasados(); track c.id) {
+            <li [style.--i]="proximos().length + $index">
+                <ng-container [ngTemplateOutlet]="filaConcierto" [ngTemplateOutletContext]="{ $implicit: c }" />
+            </li>
+            }
+        </ul>
+        }
+
+    </div>
+
+    <ng-template #filaConcierto let-c>
+        <button #fila class="fila" type="button" aria-haspopup="dialog" (mouseenter)="resaltar(fila)"
+            (focus)="resaltar(fila)" (click)="mostrarDetalles(c, hoja, fila)">
+            <span class="fecha">
+                <span class="dia">{{ formatearFecha(c, { day: '2-digit' }) }}</span>
+                <span class="etiqueta">{{ formatearFecha(c, { month: 'short' }) }}</span>
+            </span>
+
+            <span class="info">
+                <span class="artista">{{c.artista}}</span>
+                <span class="lugar">{{c.recinto}}, {{c.ciudad}} · {{c.subgenero}}</span>
+            </span>
+
+            @if (c.estado !== 'Programado') {
+            <span class="sello etiqueta">{{c.estado}}</span>
+            }
+
+            <span class="precio">{{c.precio_entrada}} €</span>
+        </button>
+    </ng-template>
+
+    <!-- Ventana modal con forma de entrada de concierto -->
+    <!-- Se cierra con Esc, con la X o al pulsar el fondo oscuro (el propio dialog, no su contenido) -->
+    <dialog #hoja id="hoja-detalles" class="hoja" aria-labelledby="hoja-nombre"
+        (click)="$event.target === hoja && hoja.close()">
+
+        @if (conciertoSeleccionado(); as d) {
+
+        <div class="cabecera">
+            <h2 id="hoja-nombre" class="nombre">{{d.artista}}</h2>
+            <button class="cerrar" type="button" aria-label="Cerrar detalles" (click)="hoja.close()">&times;</button>
+        </div>
+
+        <div class="cuerpo">
+
+            <img #fotoDetalle class="foto" src="{{servicioConciertos.servidor}}static/img/{{d.id}}.jpg"
+                (error)="fotoDetalle.src = servicioConciertos.servidor + 'static/img/concierto-default.svg'" alt="">
+
+            <dl>
+                <dt class="etiqueta">Fecha</dt>
+                <dd>{{ formatearFecha(d, { dateStyle: 'long', timeStyle: 'short' }) }}</dd>
+
+                <dt class="etiqueta">Recinto</dt>
+                <dd>{{d.recinto}}</dd>
+
+                <dt class="etiqueta">Ciudad</dt>
+                <dd>{{d.ciudad}}</dd>
+
+                <dt class="etiqueta">Subgénero</dt>
+                <dd>{{d.subgenero}}</dd>
+
+                <dt class="etiqueta">Tipo de evento</dt>
+                <dd>{{d.tipo_evento}}</dd>
+
+                @if (d.notas) {
+                <dt class="etiqueta">Notas</dt>
+                <dd>{{d.notas}}</dd>
+                }
+            </dl>
+
+        </div>
+
+        <div class="talon">
+            <p class="importe">
+                <span class="etiqueta">Precio de entrada</span>
+                <span class="numero">{{d.precio_entrada}} €</span>
+            </p>
+
+            @if (reservable(d)) {
+            <button class="boton" type="button" (click)="registrarReserva(d.id)">APUNTARME</button>
+            } @else {
+            <span class="sello etiqueta">{{ d.estado === 'Programado' ? 'Ya ha sonado' : d.estado }}</span>
+            }
+        </div>
+
+        }
+
+    </dialog>
+
+</main>

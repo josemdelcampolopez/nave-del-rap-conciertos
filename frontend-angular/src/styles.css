@@ -1,0 +1,90 @@
+/* Estilo "cartel de concierto / fanzine" */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;600&display=swap");
+
+:root {
+    --papel: #efe9dd;
+    --tinta: #151412;
+    --tinta-suave: #5a554c;
+    --rojo: #b81e17;
+    --blanco: #fbf8f2;
+
+    --borde: 3px solid var(--tinta);
+    --sombra: 6px 6px 0 var(--tinta);
+    --sombra-alta: 10px 10px 0 var(--tinta);
+    --espacio: 1rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: "Inter Tight", Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Reglas compartidas */
+h1, h2, h3,
+.numero,
+.boton {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.etiqueta,
+.cinta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+a, button {
+    &:focus-visible {
+        outline: 3px solid var(--rojo);
+        outline-offset: 4px;
+    }
+}
+
+.contenedor {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: calc(var(--espacio) * 2);
+}
+
+/* Botones */
+.boton {
+    display: inline-block;
+    padding: calc(var(--espacio) * 0.75) calc(var(--espacio) * 1.5);
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    color: var(--blanco);
+    background: var(--rojo);
+    border: var(--borde);
+    box-shadow: var(--sombra);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+
+    &:hover,
+    &:focus-visible {
+        transform: translate(-4px, -4px);
+        box-shadow: var(--sombra-alta);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}

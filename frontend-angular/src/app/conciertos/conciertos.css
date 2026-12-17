@@ -1,0 +1,246 @@
+/* Listado en filas, como un cartel de gira */
+.listado {
+    position: relative;
+    isolation: isolate;
+}
+
+.seccion {
+    margin: calc(var(--espacio) * 2.5) 0 var(--espacio);
+    font-size: 2rem;
+}
+
+.filas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--borde);
+
+    li {
+        border-bottom: var(--borde);
+        animation: entrar 0.35s ease-out backwards;
+        animation-delay: calc(min(var(--i), 10) * 60ms);
+    }
+}
+
+@keyframes entrar {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
+
+.resalte {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--rojo);
+    pointer-events: none;
+    transition: transform 0.25s ease-out, height 0.25s ease-out;
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto auto;
+    align-items: center;
+    gap: var(--espacio);
+    width: 100%;
+    padding: var(--espacio);
+    color: var(--tinta);
+    background: transparent;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--blanco);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--tinta);
+        outline-offset: -6px;
+    }
+}
+
+.pasadas .fila:not(:hover, :focus-visible) {
+    color: var(--tinta-suave);
+}
+
+.fecha {
+    display: grid;
+    justify-items: center;
+}
+
+.dia,
+.artista,
+.precio {
+    font-family: "Anton", Impact, sans-serif;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.dia {
+    font-size: 3rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.info {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.artista {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.precio {
+    grid-column: 4;
+    font-size: 1.75rem;
+    white-space: nowrap;
+}
+
+.sello {
+    justify-self: start;
+    padding: 0.2rem 0.8rem;
+    color: var(--blanco);
+    background: var(--tinta);
+    transform: rotate(-3deg);
+}
+
+/* Ventana modal: entrada de concierto */
+.hoja {
+    width: min(48rem, 100% - 2rem);
+    padding: 0;
+    color: var(--tinta);
+    background: var(--blanco);
+    border: var(--borde);
+    box-shadow: var(--sombra-alta);
+
+    &::backdrop {
+        background: rgb(21 20 18 / 0.75);
+    }
+
+    .cabecera {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--espacio);
+        padding: var(--espacio) calc(var(--espacio) * 1.5);
+        color: var(--blanco);
+        background: var(--tinta);
+    }
+
+    .nombre {
+        margin: 0;
+        font-size: 2.25rem;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .cerrar {
+        flex-shrink: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: 2rem;
+        line-height: 1;
+        color: var(--blanco);
+        background: var(--rojo);
+        border: 2px solid var(--blanco);
+        cursor: pointer;
+    }
+
+    .cuerpo {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        align-items: start;
+        gap: calc(var(--espacio) * 1.5);
+        padding: calc(var(--espacio) * 1.5);
+    }
+
+    .foto {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border: 2px solid var(--tinta);
+    }
+
+    dl {
+        margin: 0;
+        display: grid;
+        gap: 0.15rem;
+    }
+
+    dt {
+        color: var(--tinta-suave);
+    }
+
+    dd {
+        margin: 0 0 0.6rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* Talón: la parte que se corta de la entrada */
+    .talon {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--espacio);
+        padding: calc(var(--espacio) * 1.5);
+        border-top: 3px dashed var(--tinta);
+        background: var(--papel);
+    }
+
+    .importe {
+        margin: 0;
+        display: grid;
+    }
+
+    .numero {
+        font-size: 2.75rem;
+        color: var(--rojo);
+    }
+}
+
+@media (max-width: 40rem) {
+    .fila {
+        grid-template-columns: 4rem 1fr;
+        gap: 0.5rem var(--espacio);
+        padding: var(--espacio) 0.5rem;
+    }
+
+    .dia {
+        font-size: 2.5rem;
+    }
+
+    .fecha {
+        grid-row: span 3;
+    }
+
+    .fila .sello,
+    .precio {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .hoja .cuerpo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filas li {
+        animation: none;
+    }
+
+    .resalte {
+        transition: none;
+    }
+}

@@ -1,0 +1,137 @@
+<main class="contenedor reserva">
+    @if (!mensaje()) {
+    <button class="boton volver" type="button" (click)="volver()">VOLVER A LOS CONCIERTOS</button>
+    }
+
+    @if (!mensaje()) {
+    <p class="subtitulo">Introduce tus datos para hacer una reserva</p>
+    }
+
+    <form #formulario="ngForm" (ngSubmit)="registrarReserva()" [class.terminado]="mensaje()">
+        @if (!mensaje()) {
+        <div class="campos">
+            <fieldset>
+                <legend>Quién vas</legend>
+
+                <label>
+                    Nombre
+                    <input type="text" name="nombre" #nombre="ngModel" [(ngModel)]="reserva.nombre" required
+                        [pattern]="patrones.nombre" autocomplete="given-name">
+                    @if (nombre.invalid && nombre.touched) {
+                    <small role="alert">Entre 2 y 50 letras, sin números</small>
+                    }
+                </label>
+
+                <label>
+                    Apellidos
+                    <input type="text" name="apellidos" #apellidos="ngModel" [(ngModel)]="reserva.apellidos" required
+                        [pattern]="patrones.apellidos" autocomplete="family-name">
+                    @if (apellidos.invalid && apellidos.touched) {
+                    <small role="alert">Entre 2 y 80 letras, sin números</small>
+                    }
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Cómo te avisamos</legend>
+
+                <label>
+                    Email
+                    <input type="email" name="email" #email="ngModel" [(ngModel)]="reserva.email" required
+                        [pattern]="patrones.email" autocomplete="email">
+                    @if (email.invalid && email.touched) {
+                    <small role="alert">Escribe un email válido, como nombre&#64;correo.es</small>
+                    }
+                </label>
+
+                <label>
+                    Teléfono
+                    <input type="tel" name="telefono" #telefono="ngModel" [(ngModel)]="reserva.telefono" required
+                        [pattern]="patrones.telefono" autocomplete="tel-national">
+                    @if (telefono.invalid && telefono.touched) {
+                    <small role="alert">9 dígitos, sin espacios ni prefijo</small>
+                    }
+                </label>
+
+                <label>
+                    Ciudad
+                    <input type="text" name="ciudad" #ciudad="ngModel" [(ngModel)]="reserva.ciudad" required
+                        [pattern]="patrones.ciudad" autocomplete="address-level2">
+                    @if (ciudad.invalid && ciudad.touched) {
+                    <small role="alert">Entre 2 y 50 letras, sin números</small>
+                    }
+                </label>
+
+                <label>
+                    Código postal
+                    <input type="text" name="codigo_postal" #codigoPostal="ngModel" [(ngModel)]="reserva.codigo_postal"
+                        required [pattern]="patrones.codigo_postal" inputmode="numeric" autocomplete="postal-code">
+                    @if (codigoPostal.invalid && codigoPostal.touched) {
+                    <small role="alert">5 dígitos, como 41001</small>
+                    }
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Tus entradas</legend>
+
+                <div class="contador ancho" role="group" aria-label="Número de entradas">
+                    <button type="button" aria-label="Quitar una entrada" [disabled]="reserva.numero_entradas <= 1"
+                        (click)="cambiarEntradas(-1)">−</button>
+                    <output class="numero" aria-live="polite">{{ reserva.numero_entradas }}</output>
+                    <button type="button" aria-label="Añadir una entrada" [disabled]="reserva.numero_entradas >= 10"
+                        (click)="cambiarEntradas(1)">+</button>
+                </div>
+
+                <label class="ancho">
+                    Observaciones (opcional)
+                    <textarea name="observaciones" [(ngModel)]="reserva.observaciones" maxlength="500"
+                        rows="3"></textarea>
+                </label>
+            </fieldset>
+        </div>
+        }
+
+        <div class="entrada">
+            <div class="datos">
+                @if (concierto(); as c) {
+                <h2>{{c.artista}}</h2>
+                <p>{{ formatearFecha(c) }}</p>
+                <p>{{c.recinto}}, {{c.ciudad}}</p>
+                }
+
+                <p class="titular">
+                    <span class="etiqueta">A nombre de</span>
+                    {{ (reserva.nombre + ' ' + reserva.apellidos).trim() || '—' }}
+                </p>
+
+                @if (mensaje()) {
+                <span class="sello numero">Reservada</span>
+                }
+            </div>
+
+            @if (concierto(); as c) {
+            <div class="talon">
+                <span>{{ reserva.numero_entradas }} × {{ formatearPrecio(c.precio_entrada ?? 0) }}</span>
+                <span class="etiqueta">Total</span>
+                <span class="numero total">{{ formatearPrecio(reserva.numero_entradas * (c.precio_entrada ?? 0)) }}</span>
+            </div>
+            }
+        </div>
+
+        <div class="accion">
+            @if (mensaje()) {
+            <p class="aviso" role="status">{{ mensaje() }}</p>
+            <button class="boton" type="button" (click)="volver()">VOLVER A LOS CONCIERTOS</button>
+            } @else {
+            @if (error()) {
+            <p class="aviso error" role="alert">{{ error() }}</p>
+            }
+
+            <button class="boton enviar" type="submit" [disabled]="formulario.invalid || enviando()">
+                {{ enviando() ? 'ENVIANDO...' : 'RESERVAR' }}
+            </button>
+            }
+        </div>
+    </form>
+</main>
